@@ -1,0 +1,112 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640" width="640" height="640">
+  <defs>
+    <!-- BODY GRADIENTS: light upper-left to dark lower-right, which is the key
+         light the whole set is lit by. -->
+    <linearGradient id="blueA" x1="0.1" y1="0" x2="0.85" y2="1">
+      <stop offset="0" stop-color="#3C86D8"/><stop offset="0.45" stop-color="#1A63C2"/><stop offset="1" stop-color="#00488F"/>
+    </linearGradient>
+    <linearGradient id="blueB" x1="0.1" y1="0" x2="0.85" y2="1">
+      <stop offset="0" stop-color="#2E76C8"/><stop offset="0.45" stop-color="#1057B0"/><stop offset="1" stop-color="#003E7E"/>
+    </linearGradient>
+    <linearGradient id="blueC" x1="0.1" y1="0" x2="0.85" y2="1">
+      <stop offset="0" stop-color="#2468B6"/><stop offset="0.5" stop-color="#0B4E9E"/><stop offset="1" stop-color="#00356E"/>
+    </linearGradient>
+    <linearGradient id="violA" x1="0.1" y1="0" x2="0.85" y2="1">
+      <stop offset="0" stop-color="#8471C8"/><stop offset="0.5" stop-color="#6050A0"/><stop offset="1" stop-color="#453878"/>
+    </linearGradient>
+    <!-- SIDE FACES: the extrusion, always darker than the face above it. -->
+    <linearGradient id="sideBlue" x1="0" y1="0" x2="0.3" y2="1">
+      <stop offset="0" stop-color="#1E4E95"/><stop offset="1" stop-color="#123A72"/>
+    </linearGradient>
+    <linearGradient id="sideViol" x1="0" y1="0" x2="0.3" y2="1">
+      <stop offset="0" stop-color="#5B4A9C"/><stop offset="1" stop-color="#413473"/>
+    </linearGradient>
+    <!-- THE ORANGE ACCENT, with its own curvature. -->
+    <linearGradient id="orangeFace" x1="0.15" y1="0" x2="0.85" y2="1">
+      <stop offset="0" stop-color="#E29A42"/><stop offset="0.45" stop-color="#C07020"/><stop offset="1" stop-color="#9A5410"/>
+    </linearGradient>
+    <linearGradient id="orangeSide" x1="0" y1="0" x2="0.4" y2="1">
+      <stop offset="0" stop-color="#9A5410"/><stop offset="1" stop-color="#703B08"/>
+    </linearGradient>
+    <!-- SPECULAR: a soft bloom, not a hard shine. -->
+    <radialGradient id="spec" cx="0.32" cy="0.26" r="0.52">
+      <stop offset="0" stop-color="#FFFFFF" stop-opacity="0.42"/>
+      <stop offset="0.55" stop-color="#FFFFFF" stop-opacity="0.07"/>
+      <stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="specWarm" cx="0.3" cy="0.24" r="0.5">
+      <stop offset="0" stop-color="#FFE7C4" stop-opacity="0.72"/>
+      <stop offset="0.5" stop-color="#FFD9A8" stop-opacity="0.16"/>
+      <stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/>
+    </radialGradient>
+    <!-- GREY GLYPH, raised: lit top, shaded underside. -->
+    <!-- USER SPACE, NOT OBJECT BOUNDING BOX, AND IT IS A BUG FIX NOT A STYLE
+         CHOICE. The euro's two crossbars are horizontal strokes, so their
+         bounding box has ZERO height; an objectBoundingBox gradient on a
+         degenerate box cannot resolve and the browser paints nothing. The sign
+         rendered as a bare "C". In user space the ramp is anchored to the
+         canvas instead, so it resolves for any shape - including a flat line -
+         and still runs lit-top to shaded-bottom across every glyph. -->
+    <linearGradient id="glyph" gradientUnits="userSpaceOnUse" x1="360" y1="330" x2="470" y2="520">
+      <stop offset="0" stop-color="#EDEFF2"/><stop offset="0.5" stop-color="#C2C7CE"/><stop offset="1" stop-color="#9BA2AB"/>
+    </linearGradient>
+    <filter id="drop" x="-35%" y="-35%" width="170%" height="170%">
+      <feDropShadow dx="0" dy="12" stdDeviation="15" flood-color="#000814" flood-opacity="0.30"/>
+    </filter>
+    <filter id="dropS" x="-40%" y="-40%" width="180%" height="180%">
+      <feDropShadow dx="0" dy="9" stdDeviation="10" flood-color="#000814" flood-opacity="0.30"/>
+    </filter>
+    <filter id="glyphsh" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="4" stdDeviation="4" flood-color="#5A3406" flood-opacity="0.55"/>
+    </filter>
+    <filter id="blur18"><feGaussianBlur stdDeviation="18"/></filter>
+    <filter id="blur10"><feGaussianBlur stdDeviation="10"/></filter>
+  </defs>
+  <!-- SEATED TO THE SET'S FRAMING CONTRACT, which card-spending-methods.tsx
+       states as a rule rather than a look: the drawing spans columns 23..616
+       of the 640 square, so all four carry the same 23/640 transparent margin
+       and the component's single `-mr-1` nudge serves every tab. The bbox is
+       measured AFTER the material layers, since bevels and speculars change
+       it; raw art here was 47.5..600.0. -->
+  <!-- OUTER CORRECTION, FROM PAINTED INK NOT FROM getBBox. The inner
+       transform seats the geometry, but getBBox counts the specular
+       ellipses that bleed past the cards, so the drawing itself landed
+       inset (54..619 once rasterised, against a contract of 23..616 that
+       the supplied marks hit exactly). This corrects on what actually
+       paints. -->
+  <g transform="translate(-33.676 -15.858) scale(1.04956)">
+  <g id="art" transform="translate(-27.92 -63.83) scale(1.0732)">
+    <g filter="url(#drop)">
+      <g transform="rotate(-6 315 364)">
+        <rect x="150" y="311" width="330" height="120" rx="30" fill="url(#sideViol)"/>
+        <rect x="150" y="300" width="330" height="120" rx="30" fill="url(#blueC)"/>
+        <path d="M180 300 h270 a30 30 0 0 1 30 30 v9 H150 v-9 a30 30 0 0 1 30 -30 z" fill="#FFFFFF" opacity="0.3"/>
+        <ellipse cx="258.9" cy="336.0" rx="138.6" ry="48.0" fill="url(#spec)" opacity="0.4"/>
+      </g>
+      <g transform="rotate(-6 295 302)">
+        <rect x="120" y="248" width="350" height="124" rx="31" fill="url(#sideViol)"/>
+        <rect x="120" y="236" width="350" height="124" rx="31" fill="url(#blueB)"/>
+        <path d="M151 236 h288 a31 31 0 0 1 31 31 v10 H120 v-10 a31 31 0 0 1 31 -31 z" fill="#FFFFFF" opacity="0.3"/>
+        <ellipse cx="235.5" cy="273.2" rx="147.0" ry="49.6" fill="url(#spec)" opacity="0.4"/>
+      </g>
+      <g transform="rotate(-6 273 238)">
+        <rect x="88" y="183" width="370" height="128" rx="32" fill="url(#sideViol)"/>
+        <rect x="88" y="170" width="370" height="128" rx="32" fill="url(#blueA)"/>
+        <path d="M120 170 h306 a32 32 0 0 1 32 32 v11 H88 v-11 a32 32 0 0 1 32 -32 z" fill="#FFFFFF" opacity="0.3"/>
+        <ellipse cx="210.10000000000002" cy="208.4" rx="155.4" ry="51.2" fill="url(#spec)" opacity="0.4"/>
+      </g>
+    </g>
+    <g filter="url(#dropS)">
+      <circle cx="452" cy="429" r="148" fill="url(#orangeSide)"/>
+      <circle cx="452" cy="418" r="148" fill="url(#orangeFace)"/>
+      <circle cx="452" cy="418" r="146" fill="none" stroke="#FFFFFF" stroke-opacity="0.3" stroke-width="3"/>
+      <ellipse cx="413.52" cy="373.6" rx="97.68" ry="82.88000000000001" fill="url(#specWarm)"/>
+      <g filter="url(#glyphsh)">
+        <g fill="none" stroke="url(#glyph)" stroke-width="27" stroke-linecap="round">
+          <path d="M505 364a84 84 0 1 0 0 120"/><path d="M375 402h106"/><path d="M375 446h106"/>
+        </g>
+      </g>
+    </g>
+  </g>
+</g>
+</svg>

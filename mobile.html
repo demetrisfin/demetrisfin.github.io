@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>ISTOS · iPhone 17 Pro preview</title>
+<style>
+  :root{
+    --bg:#0F0E0D; --bg2:#171513; --ink:#EDE7DF; --muted:#9A938B; --accent:#F6860F;
+    --hairline:rgba(255,255,255,.12);
+    --bezel:linear-gradient(150deg,#5b5b60,#232326 40%,#3f3f43 70%,#1e1e21);
+    --btn:#3a3a3d;
+    /* iPhone 17 Pro logical points */
+    --w:402px; --h:874px; --pad:14px;
+  }
+  @media (prefers-color-scheme:light){
+    :root{ --bg:#EDE8E0; --bg2:#F4F1EC; --ink:#2A2622; --muted:#7C746B; --hairline:rgba(0,0,0,.12);
+      --bezel:linear-gradient(150deg,#c9c7cc,#8f8d93 34%,#b7b5bb 62%,#84828a); --btn:#a9a7ad; }
+  }
+  *{box-sizing:border-box;}
+  html,body{height:100%;margin:0;}
+  body{
+    font-family:-apple-system,"SF Pro Text",system-ui,"Segoe UI",sans-serif;
+    color:var(--ink);
+    background:radial-gradient(120% 80% at 50% -10%, rgba(246,134,15,.15), transparent 55%),
+               linear-gradient(180deg,var(--bg),var(--bg2));
+    display:flex;flex-direction:column;overflow:hidden;
+  }
+  .bar{
+    flex:0 0 auto;display:flex;align-items:center;gap:14px;flex-wrap:wrap;
+    padding:12px 18px;border-bottom:1px solid var(--hairline);
+  }
+  .brand{display:flex;align-items:center;gap:9px;font-weight:700;letter-spacing:-.01em;font-size:15px;margin-right:6px;}
+  .brand .mk{width:16px;height:16px;border-radius:5px;background:var(--accent);
+    -webkit-mask:radial-gradient(circle at 50% 50%,transparent 30%,#000 31%);mask:radial-gradient(circle at 50% 50%,transparent 30%,#000 31%);}
+  .brand small{font-weight:500;color:var(--muted);letter-spacing:0;}
+  nav{display:flex;gap:6px;flex-wrap:wrap;}
+  nav button{
+    appearance:none;font:inherit;font-size:13px;font-weight:600;cursor:pointer;
+    color:var(--ink);background:transparent;border:1px solid var(--hairline);
+    padding:6px 12px;border-radius:999px;transition:background .15s ease,border-color .15s ease;
+  }
+  nav button:hover{background:color-mix(in srgb,var(--ink) 10%,transparent);}
+  nav button.active{background:var(--accent);border-color:var(--accent);color:#fff;}
+  nav button:focus-visible{outline:2px solid var(--accent);outline-offset:2px;}
+  .spacer{flex:1 1 auto;}
+  .hint{color:var(--muted);font-size:12.5px;}
+
+  .stage{flex:1 1 auto;display:flex;align-items:center;justify-content:center;min-height:0;padding:16px;}
+  .scaler{transform:scale(var(--s,1));transform-origin:center center;transition:transform .12s ease;}
+
+  .phone{
+    position:relative;width:calc(var(--w) + var(--pad)*2);height:calc(var(--h) + var(--pad)*2);
+    background:var(--bezel);border-radius:62px;padding:var(--pad);
+    box-shadow:0 40px 80px -30px rgba(0,0,0,.75), inset 0 0 0 1.5px rgba(0,0,0,.55), inset 0 1px 2px rgba(255,255,255,.35);
+  }
+  .screen{position:relative;width:var(--w);height:var(--h);background:#fff;border-radius:50px;overflow:hidden;
+    box-shadow:inset 0 0 0 2px rgba(0,0,0,.55);}
+  iframe{width:var(--w);height:var(--h);border:0;display:block;background:#fff;}
+  .island{position:absolute;top:11px;left:50%;transform:translateX(-50%);width:126px;height:34px;background:#000;border-radius:999px;z-index:5;pointer-events:none;}
+  .home-ind{position:absolute;bottom:8px;left:50%;transform:translateX(-50%);width:132px;height:5px;border-radius:999px;background:rgba(20,18,16,.4);z-index:5;pointer-events:none;}
+  .btn{position:absolute;background:var(--btn);border-radius:2px;box-shadow:inset 0 0 0 1px rgba(0,0,0,.4);}
+  .b-action{left:-3px;top:158px;width:3px;height:34px;border-radius:2px 0 0 2px;}
+  .b-vup{left:-3px;top:212px;width:3px;height:64px;border-radius:2px 0 0 2px;}
+  .b-vdn{left:-3px;top:288px;width:3px;height:64px;border-radius:2px 0 0 2px;}
+  .b-power{right:-3px;top:230px;width:3px;height:96px;border-radius:0 2px 2px 0;}
+  .mode{display:inline-flex;border:1px solid var(--hairline);border-radius:999px;overflow:hidden;}
+  .mode button{appearance:none;font:inherit;font-size:12.5px;font-weight:600;cursor:pointer;color:var(--muted);background:transparent;border:0;padding:6px 12px;transition:background .15s ease,color .15s ease;}
+  .mode button.active{background:var(--accent);color:#fff;}
+  .mode button:focus-visible{outline:2px solid var(--accent);outline-offset:2px;}
+</style>
+<script>
+  // Read ?kyc=off|on before the app iframe loads, so it hydrates in the
+  // requested mode. (display/state flag only — persisted per browser.)
+  (function(){
+    try{
+      var k=new URLSearchParams(location.search).get('kyc');
+      if(k==='off'||k==='nonkyc'||k==='non-kyc') localStorage.setItem('istos-kyc-mode', JSON.stringify({state:{isKycVerified:false},version:0}));
+      else if(k==='on'||k==='kyc') localStorage.setItem('istos-kyc-mode', JSON.stringify({state:{isKycVerified:true},version:0}));
+    }catch(e){}
+  })();
+</script>
+</head>
+<body>
+  <div class="bar">
+    <span class="brand"><span class="mk"></span>ISTOS <small>· iPhone 17 Pro · live</small></span>
+    <nav id="nav">
+      <button data-route="/" class="active">Home</button>
+      <button data-route="/trade">Invest</button>
+      <button data-route="/markets">Markets</button>
+      <button data-route="/earn">Earn</button>
+      <button data-route="/credit-line">Borrow</button>
+      <button data-route="/deposit">Deposit</button>
+      <button data-route="/c2s-token">C2S</button>
+    </nav>
+    <span class="spacer"></span>
+    <div class="mode" id="mode" role="group" aria-label="Verification mode">
+      <button data-kyc="off">Non‑KYC</button>
+      <button data-kyc="on">KYC</button>
+    </div>
+  </div>
+
+  <div class="stage">
+    <div class="scaler" id="scaler">
+      <div class="phone">
+        <span class="btn b-action"></span><span class="btn b-vup"></span><span class="btn b-vdn"></span><span class="btn b-power"></span>
+        <div class="screen">
+          <iframe id="app" src="/" title="ISTOS live app (mobile)"></iframe>
+          <span class="island"></span>
+          <span class="home-ind"></span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+<script>
+  var app = document.getElementById('app');
+  var scaler = document.getElementById('scaler');
+
+  // Scale the phone to fit the available stage (keeps the iframe at a true
+  // 402x874 logical viewport so the app renders its real mobile layout).
+  function fit(){
+    var stage = document.querySelector('.stage');
+    var availH = stage.clientHeight - 24;
+    var availW = stage.clientWidth - 24;
+    var phoneH = 874 + 28, phoneW = 402 + 28;
+    var s = Math.min(1, availH / phoneH, availW / phoneW);
+    scaler.style.setProperty('--s', s.toFixed(3));
+  }
+  window.addEventListener('resize', fit);
+  fit(); requestAnimationFrame(fit); setTimeout(fit, 300);
+
+  // Quick-link routing. Navigate WITHIN the running SPA (pushState + popstate)
+  // so it doesn't reload the iframe or re-trigger the app's risk/consent modal.
+  var buttons = [].slice.call(document.querySelectorAll('#nav button'));
+  buttons.forEach(function(b){
+    b.addEventListener('click', function(){
+      var route = b.dataset.route;
+      try {
+        var win = app.contentWindow;
+        win.history.pushState({}, '', route);
+        win.dispatchEvent(new (win.PopStateEvent || PopStateEvent)('popstate'));
+      } catch(e) { app.src = route; }
+      buttons.forEach(function(x){ x.classList.remove('active'); });
+      b.classList.add('active');
+    });
+  });
+
+  // KYC / Non-KYC mode toggle — flips the persisted flag and reloads the app.
+  function currentKyc(){ try{ return JSON.parse(localStorage.getItem('istos-kyc-mode')||'{}').state.isKycVerified !== false; }catch(e){ return true; } }
+  var modeButtons = [].slice.call(document.querySelectorAll('#mode button'));
+  function paintMode(){ var on = currentKyc(); modeButtons.forEach(function(b){ b.classList.toggle('active', (b.dataset.kyc==='on') === on); }); }
+  modeButtons.forEach(function(b){
+    b.addEventListener('click', function(){
+      var verified = b.dataset.kyc === 'on';
+      localStorage.setItem('istos-kyc-mode', JSON.stringify({state:{isKycVerified:verified},version:0}));
+      paintMode();
+      try { app.contentWindow.location.reload(); } catch(e) { app.src = '/'; }
+    });
+  });
+  paintMode();
+
+  // Keep the first-load cookie banner from covering the bottom tab bar
+  // (display:none only — this does NOT accept or reject cookies).
+  function hideBanner(){
+    try{
+      var doc = app.contentDocument; if(!doc) return;
+      var view = app.contentWindow;
+      var btn = [].slice.call(doc.querySelectorAll('button')).find(function(x){ return /Accept All|Reject All/i.test(x.textContent||''); });
+      if(!btn) return;
+      var el = btn, fixedEl = null, bodyChild = null;
+      while(el && el !== doc.body){
+        var p = view.getComputedStyle(el).position;
+        if(p === 'fixed' || p === 'sticky') fixedEl = el;
+        if(el.parentElement === doc.body) bodyChild = el;
+        el = el.parentElement;
+      }
+      var target = fixedEl || bodyChild;
+      if(target) target.style.setProperty('display','none','important');
+    }catch(e){ /* cross-origin or not ready — ignore */ }
+  }
+  setInterval(hideBanner, 700);
+</script>
+</body>
+</html>
